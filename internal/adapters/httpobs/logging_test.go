@@ -58,7 +58,7 @@ func TestRequestLoggerLevelFollowsTheStatus(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			lines := serve(t, http.MethodGet, "/partner-onboardings/c-1", tt.status)
+			lines := serve(t, http.MethodGet, "/applications/c-1", tt.status)
 			if len(lines) != 1 || lines[0]["level"] != tt.want {
 				t.Fatalf("lines = %v, want one at %s", lines, tt.want)
 			}
@@ -67,7 +67,7 @@ func TestRequestLoggerLevelFollowsTheStatus(t *testing.T) {
 }
 
 func TestRequestLoggerAttributes(t *testing.T) {
-	lines := serve(t, http.MethodGet, "/partner-onboardings/c-1", http.StatusCreated)
+	lines := serve(t, http.MethodGet, "/applications/c-1", http.StatusCreated)
 	if len(lines) != 1 {
 		t.Fatalf("lines = %v", lines)
 	}
