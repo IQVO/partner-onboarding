@@ -26,7 +26,7 @@ func serve(t *testing.T, method, path string, status int) []map[string]any {
 		}
 		_, _ = w.Write([]byte("body"))
 	}
-	r.HandleFunc("/partner-onboardings/{catalogItemId}", handler)
+	r.HandleFunc("/applications/{applicationId}", handler)
 	r.HandleFunc("/healthz", handler)
 	r.HandleFunc("/readyz", handler)
 
@@ -72,7 +72,7 @@ func TestRequestLoggerAttributes(t *testing.T) {
 		t.Fatalf("lines = %v", lines)
 	}
 	line := lines[0]
-	want := map[string]any{"msg": "http request", "method": "GET", "route": "/partner-onboardings/{catalogItemId}", "status": float64(201), "bytes": float64(4)}
+	want := map[string]any{"msg": "http request", "method": "GET", "route": "/applications/{applicationId}", "status": float64(201), "bytes": float64(4)}
 	for k, v := range want {
 		if line[k] != v {
 			t.Errorf("%s = %v, want %v", k, line[k], v)

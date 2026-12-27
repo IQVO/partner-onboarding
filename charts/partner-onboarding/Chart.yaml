@@ -1,0 +1,13 @@
+apiVersion: v2
+name: partner-onboarding
+description: Partner onboarding - sellers and vendors apply, a manager reviews, and each decision is published from the transactional outbox on retailnetwork.partner-onboarding.events
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/IQVO/partner-onboarding
+keywords:
+  - ddd
+  - hexagonal-architecture
+  - retail-network
+  - partner
+  - golang

@@ -36,7 +36,8 @@ tests or fixtures.
 
 ## Where things are written down
 
-`.claude/rules/`, `docs/adr/`, `apis/`, `HARNESS.md`, `INCIDENTS.md`.
+`.claude/rules/`, `docs/adr/`, `docs/operations/runbook.md`, `apis/`, `charts/`,
+`HARNESS.md`, `INCIDENTS.md`.
 
 ## Workflow
 
