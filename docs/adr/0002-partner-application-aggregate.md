@@ -9,7 +9,7 @@ Accepted (2026-12-27).
 | Field | Rule |
 |---|---|
 | applicationId | issued by the server |
-| partnerId | requested account id, `^[A-Za-z0-9._-]{1,64}$` |
+| partnerId | requested account id, `^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$` (vendor ids start with a letter or digit) |
 | legalName | non-blank, trimmed, at most 120 characters |
 | contactName | non-blank, trimmed, at most 120 characters |
 | contactEmail | at most 254 characters, exactly one `@` with text on both sides, no spaces |

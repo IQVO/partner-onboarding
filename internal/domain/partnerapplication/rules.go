@@ -37,7 +37,7 @@ func checkIdentity(s Snapshot) error {
 		return errors.New("applicationId must not be empty")
 	}
 	if !validPartnerID(string(s.PartnerID)) {
-		return fmt.Errorf("partnerId must be 1 to %d characters from A-Z a-z 0-9 . _ -", MaxPartnerID)
+		return fmt.Errorf("partnerId must be 1 to %d characters from A-Z a-z 0-9 . _ -, starting with a letter or digit", MaxPartnerID)
 	}
 	if !shared.ValidText(s.LegalName, MaxName) {
 		return fmt.Errorf("legalName must be 1 to %d trimmed characters", MaxName)
@@ -111,7 +111,7 @@ func checkDecision(s Snapshot) error {
 }
 
 func validPartnerID(s string) bool {
-	if s == "" || len(s) > MaxPartnerID {
+	if s == "" || len(s) > MaxPartnerID || strings.IndexByte("._-", s[0]) >= 0 {
 		return false
 	}
 	return !strings.ContainsFunc(s, func(r rune) bool { return !partnerIDRune(r) })

@@ -96,6 +96,9 @@ func invalidSubmissions() map[string]func(*partnerapplication.Submission) {
 	return map[string]func(*sub){
 		"empty partner id":         func(s *sub) { s.PartnerID = "" },
 		"partner id 65":            func(s *sub) { s.PartnerID = partnerapplication.PartnerID(strings.Repeat("a", 65)) },
+		"partner id leading dot":   func(s *sub) { s.PartnerID = ".a" },
+		"partner id leading score": func(s *sub) { s.PartnerID = "_a" },
+		"partner id leading dash":  func(s *sub) { s.PartnerID = "-a" },
 		"partner id space":         func(s *sub) { s.PartnerID = "a b" },
 		"partner id colon":         func(s *sub) { s.PartnerID = "a:b" },
 		"partner id non ascii":     func(s *sub) { s.PartnerID = "é" },

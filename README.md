@@ -35,6 +35,12 @@ curl -s localhost:8080/readyz
 
 The other variables are listed at the top of `cmd/api/main.go`.
 
+## Deploy
+
+Helm chart: `charts/partner-onboarding` (`make` is not needed to render it:
+`bash charts/partner-onboarding/tests/render_test.sh`). Operating notes:
+`docs/operations/runbook.md`. Nothing is released or deployed yet.
+
 ## Local development
 
 ```bash

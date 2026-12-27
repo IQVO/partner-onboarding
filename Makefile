@@ -22,7 +22,7 @@ COVERAGE_PKGS      := ./internal/domain/...,./internal/application/...
 COVERAGE_THRESHOLD := 90
 
 # The fast mutation gate — kept in sync with the `mutation-fast` CI job. partner-onboarding
-# loops gremlins over EVERY package under internal/domain/ (shared, content, category):
+# loops gremlins over EVERY package under internal/domain/ (shared, partnerapplication):
 # each one holds invariants, so each one is gated. The shell glob below means a new
 # domain package is gated the moment it exists.
 # Thresholds/workers/timeout live in .gremlins.yaml so both use identical settings.
