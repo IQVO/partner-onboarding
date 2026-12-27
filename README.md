@@ -16,6 +16,25 @@ This project is a domain-driven design study. It is not associated with, endorse
 Hexagonal: `internal/domain` (pure Go) <- `internal/application` <- adapters <-
 `cmd/`, enforced by `internal/architecture` (`make arch-test`).
 
+## API
+
+REST contract: `apis/openapi.yaml` (gateway prefix `/api/partner-onboarding`).
+Events: `apis/asyncapi.yaml`, topic `retailnetwork.partner-onboarding.events`,
+published through a transactional outbox (ADR 0003). Every POST takes an
+`Idempotency-Key` (ADR 0004). There is no authentication.
+
+## Run
+
+`cmd/api` needs real Postgres and Kafka; there is no in-memory mode.
+
+```bash
+DATABASE_URL='postgres://user:pass@localhost:5432/partner_onboarding?sslmode=disable' \
+KAFKA_BROKERS=localhost:9092 go run ./cmd/api
+curl -s localhost:8080/readyz
+```
+
+The other variables are listed at the top of `cmd/api/main.go`.
+
 ## Local development
 
 ```bash
