@@ -63,6 +63,7 @@ operations:
 components:
   messages:
     PartnerApplicationSubmitted:
+      x-no-consumer-reason: "history of the application; consumers act on PartnerApplicationApproved only (ADR 0003)"
       name: PartnerApplicationSubmitted
       title: PartnerApplicationSubmitted
       summary: A partner applied.
@@ -90,6 +91,7 @@ components:
               lanes: [SELLER, VENDOR]
               submittedAt: '2026-12-27T14:00:00Z'
     PartnerApplicationReviewStarted:
+      x-no-consumer-reason: "history of the application; consumers act on PartnerApplicationApproved only (ADR 0003)"
       name: PartnerApplicationReviewStarted
       title: PartnerApplicationReviewStarted
       summary: A manager started the review.
@@ -145,6 +147,7 @@ components:
               ackWindowMinutes: 240
               approvedAt: '2026-12-27T14:00:00Z'
     PartnerApplicationRejected:
+      x-no-consumer-reason: "history of the application; consumers act on PartnerApplicationApproved only (ADR 0003)"
       name: PartnerApplicationRejected
       title: PartnerApplicationRejected
       summary: The application was rejected.
@@ -172,6 +175,7 @@ components:
               reason: incomplete papers
               rejectedAt: '2026-12-27T14:00:00Z'
     PartnerApplicationWithdrawn:
+      x-no-consumer-reason: "history of the application; consumers act on PartnerApplicationApproved only (ADR 0003)"
       name: PartnerApplicationWithdrawn
       title: PartnerApplicationWithdrawn
       summary: The application was withdrawn.
