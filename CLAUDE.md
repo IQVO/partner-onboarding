@@ -1,10 +1,3 @@
-# Draft for CLAUDE.md (not applied: the write was refused at the permission prompt)
-
-Copy the text below the line to `CLAUDE.md` at the repository root and run
-`ln -s CLAUDE.md AGENTS.md` once the owner approves it.
-
----
-
 # CLAUDE.md - partner-onboarding
 
 `partner-onboarding` is the **Partner Onboarding** bounded context of the retail
