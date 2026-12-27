@@ -114,7 +114,7 @@ func validPartnerID(s string) bool {
 	if s == "" || len(s) > MaxPartnerID {
 		return false
 	}
-	return strings.IndexFunc(s, func(r rune) bool { return !partnerIDRune(r) }) < 0
+	return !strings.ContainsFunc(s, func(r rune) bool { return !partnerIDRune(r) })
 }
 
 func partnerIDRune(r rune) bool {
@@ -132,5 +132,5 @@ func upper(c byte) bool { return c >= 'A' && c <= 'Z' }
 func validEmail(s string) bool {
 	local, domain, found := strings.Cut(s, "@")
 	return found && local != "" && domain != "" && !strings.Contains(domain, "@") &&
-		shared.ValidText(s, MaxContactEmail) && strings.IndexFunc(s, unicode.IsSpace) < 0
+		shared.ValidText(s, MaxContactEmail) && !strings.ContainsFunc(s, unicode.IsSpace)
 }
