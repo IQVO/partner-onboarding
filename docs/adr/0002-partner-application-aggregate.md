@@ -39,12 +39,11 @@ At most one application per `partnerId` is `SUBMITTED`, `UNDER_REVIEW` or
 `APPROVED` (a partial unique index; `409 partner-id-taken`). A rejected or
 withdrawn application frees the id.
 
-## Known edge
+## Id grammar
 
-`partnerId` may start with `.`, `_` or `-`. The account contexts require an id
-that starts with a letter or a digit, so an approval for such an id is
-dead-lettered by them. The rule here follows the published contract; tightening
-it is a contract change.
+A `partnerId` that starts with `.`, `_` or `-` is refused here. The account
+contexts require an id that starts with a letter or a digit, and would
+dead-letter the approval of any other.
 
 ## Events
 

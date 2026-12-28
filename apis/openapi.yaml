@@ -403,7 +403,7 @@ components:
         decidedAt:
           type: string
           format: date-time
-          description: Present when APPROVED, REJECTED or WITHDRAWN.
+          description: Present when APPROVED or REJECTED.
         version:
           type: integer
           format: int64
